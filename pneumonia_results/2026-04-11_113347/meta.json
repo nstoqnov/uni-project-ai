@@ -1,0 +1,14 @@
+{
+  "vocab": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "data_root": "D:\\Mariyan\\КСИ\\ИИСИ\\chest_xray",
+  "img_size": 224,
+  "bs": 16,
+  "mode": "train",
+  "dls_note": "train + val от D:\\Mariyan\\КСИ\\ИИСИ\\chest_xray",
+  "epochs": 5,
+  "lr": 0.003,
+  "freeze_epochs": 1
+}

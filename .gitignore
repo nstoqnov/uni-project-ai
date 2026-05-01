@@ -2,8 +2,13 @@
 .venv311/
 __pycache__/
 *.pyc
+*.pyo
 .DS_Store
+.ipynb_checkpoints/
+
+# Datasets — download from Kaggle (see README)
 chest_xray/
 data/
-pneumonia_results/
+
+# Build artifacts
 web.zip

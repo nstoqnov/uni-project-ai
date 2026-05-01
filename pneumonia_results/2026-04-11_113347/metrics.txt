@@ -1,0 +1,19 @@
+
+=== Матрица на объркване (ред: истина, колона: предсказание) ===
+Класове: ['NORMAL', 'PNEUMONIA']
+[[8 0]
+ [0 8]]
+
+=== Отчет (precision / recall / F1 по клас) ===
+              precision    recall  f1-score   support
+
+      NORMAL     1.0000    1.0000    1.0000         8
+   PNEUMONIA     1.0000    1.0000    1.0000         8
+
+    accuracy                         1.0000        16
+   macro avg     1.0000    1.0000    1.0000        16
+weighted avg     1.0000    1.0000    1.0000        16
+
+Ориентировъчно за класа „PNEUMONIA“:
+  Чувствителност (recall, Sensitivity): 1.0000
+  Специфичност (Specificity):          1.0000
