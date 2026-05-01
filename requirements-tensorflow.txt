@@ -1,0 +1,10 @@
+# TensorFlow/Keras — само за Python 3.9–3.12 (официални wheels).
+# На Python 3.13/3.14 инсталацията обикновено няма да мине.
+#
+# Препоръка: отделна виртуална среда с Python 3.12, напр.:
+#   py -3.12 -m venv .venv-tf
+#   .venv-tf\Scripts\activate
+#   pip install -r requirements.txt
+#   pip install -r requirements-tensorflow.txt
+#
+tensorflow>=2.15

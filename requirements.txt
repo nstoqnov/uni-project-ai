@@ -1,0 +1,12 @@
+# Проект ИИСИ: класификация на изображения
+# PyTorch + FastAI + scikit-learn. TensorFlow е по избор — вижте requirements-tensorflow.txt
+# (официално TensorFlow не поддържа Python 3.13/3.14 към момента на писане).
+numpy>=1.24
+pillow>=10.0
+scikit-learn>=1.3
+torch>=2.1
+torchvision>=0.16
+fastai>=2.7
+matplotlib>=3.8
+jupyter>=1.0
+ipykernel>=6.0

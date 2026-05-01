@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пневмония от рентген — Демо</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Класификация на пневмония от рентген</h1>
+    <p class="subtitle">
+      FastAI + ResNet класификатор, обучен върху Chest X-Ray Images (Pneumonia).
+      Качете изображение от тестовия набор и вижте какво предсказва моделът.
+    </p>
+    <p class="disclaimer">
+      ⚠️ Студентски проект. Не е медицински диагностичен инструмент.
+    </p>
+  </header>
+
+  <main>
+    <!-- ==== Секция 1: Обща статистика ==== -->
+    <section class="card stats-card">
+      <h2>Обща оценка върху <span id="stats-total">—</span> тестови изображения</h2>
+
+      <div class="metrics-grid">
+        <div class="metric big">
+          <div class="metric-label">Точност</div>
+          <div class="metric-value" id="stats-accuracy">—</div>
+          <div class="metric-sub" id="stats-correct">—</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">Pneumonia · Recall</div>
+          <div class="metric-value" id="stats-p-recall">—</div>
+          <div class="metric-sub">≈ Чувствителност</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">Pneumonia · Precision</div>
+          <div class="metric-value" id="stats-p-precision">—</div>
+          <div class="metric-sub">Дял правилни сред предсказани</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">Normal · Recall</div>
+          <div class="metric-value" id="stats-n-recall">—</div>
+          <div class="metric-sub">≈ Специфичност</div>
+        </div>
+      </div>
+
+      <h3>Матрица на объркване</h3>
+      <div class="cm-wrap">
+        <table class="cm">
+          <thead>
+            <tr>
+              <th></th>
+              <th colspan="2">Предсказание</th>
+            </tr>
+            <tr>
+              <th>Истина</th>
+              <th>NORMAL</th>
+              <th>PNEUMONIA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>NORMAL</th>
+              <td id="cm-nn" class="cm-cell">—</td>
+              <td id="cm-np" class="cm-cell">—</td>
+            </tr>
+            <tr>
+              <th>PNEUMONIA</th>
+              <td id="cm-pn" class="cm-cell">—</td>
+              <td id="cm-pp" class="cm-cell">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==== Секция 2: Интерактивна проверка ==== -->
+    <section class="card demo-card">
+      <h2>Пробвайте сами</h2>
+      <p>
+        Влачете изображение от папката <code>chest_xray/test/</code> върху
+        зоната по-долу, или кликнете за избор на файл.
+      </p>
+
+      <div id="drop-zone" class="drop-zone" tabindex="0">
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <div class="drop-zone-inner">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <p><strong>Пуснете изображение тук</strong></p>
+          <p class="small">или кликнете за избор</p>
+        </div>
+      </div>
+
+      <div id="result-area" class="result-area hidden">
+        <div class="result-image">
+          <img id="preview-img" alt="Качено изображение" />
+          <div class="filename" id="filename">—</div>
+        </div>
+
+        <div class="result-details">
+          <div id="match-status"></div>
+
+          <div class="prediction-box" id="prediction-box">
+            <div class="pred-label">Предсказание</div>
+            <div class="pred-value" id="pred-value">—</div>
+            <div class="pred-true" id="pred-true"></div>
+          </div>
+
+          <div class="probs">
+            <div class="prob-row">
+              <div class="prob-name">NORMAL</div>
+              <div class="prob-bar">
+                <div class="prob-fill normal" id="prob-normal-fill"></div>
+              </div>
+              <div class="prob-pct" id="prob-normal-pct">—</div>
+            </div>
+            <div class="prob-row">
+              <div class="prob-name">PNEUMONIA</div>
+              <div class="prob-bar">
+                <div class="prob-fill pneumonia" id="prob-pneumonia-fill"></div>
+              </div>
+              <div class="prob-pct" id="prob-pneumonia-pct">—</div>
+            </div>
+          </div>
+
+          <button type="button" class="reset-btn" id="reset-btn">Нов опит</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== Секция 3: Галерия със сигурни примери ==== -->
+    <section class="card gallery-card">
+      <h2>Примерни изображения</h2>
+      <p>Тези файлове са в тестовия набор — кликнете, за да видите резултата.</p>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <!-- ==== Секция 4: Как работи ==== -->
+    <section class="card about-card">
+      <h2>Как работи</h2>
+      <ol>
+        <li>Моделът е FastAI <code>vision_learner</code> с ResNet backbone, fine-tune на класовете <strong>NORMAL</strong> и <strong>PNEUMONIA</strong>.</li>
+        <li>Обучен е върху Kaggle Chest X-Ray Images (Pneumonia) — ~5200 изображения за обучение.</li>
+        <li>Тази страница зарежда предварително изчислените резултати на модела за всички 624 тестови изображения от файла <code>predictions.js</code>.</li>
+        <li>Когато качите файл, името му се сравнява със записаните резултати и се показва реалната предикция.</li>
+      </ol>
+      <p class="small">
+        Брауз-ъра не може да пусне PyTorch директно, затова използваме „офлайн“
+        инференция, а интерфейсът е изцяло статичен (HTML / CSS / JS).
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Проект ИИСИ · 2026</p>
+  </footer>
+
+  <script src="predictions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
